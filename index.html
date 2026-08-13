@@ -1,0 +1,1357 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>보건실에서 알려드립니다</title>
+
+<style>
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, "Noto Sans KR", sans-serif;
+    background: #f5f7fa;
+    color: #222;
+}
+
+.container {
+    max-width: 720px;
+    margin: auto;
+    padding: 25px 18px 50px;
+}
+
+/* ---------- 공통 ---------- */
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+button {
+    font-family: inherit;
+}
+
+/* ---------- 메인 ---------- */
+
+header {
+    text-align: center;
+    padding: 35px 10px 30px;
+}
+
+.logo {
+    font-size: 45px;
+}
+
+header h1 {
+    font-size: 28px;
+    margin: 12px 0 8px;
+}
+
+.subtitle {
+    color: #666;
+    line-height: 1.6;
+    font-size: 15px;
+}
+
+.menu {
+    display: grid;
+    gap: 15px;
+}
+
+.card {
+    background: white;
+    border-radius: 18px;
+    padding: 22px;
+    cursor: pointer;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.07);
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-3px);
+}
+
+.card-title {
+    font-size: 20px;
+    font-weight: bold;
+    margin-bottom: 8px;
+}
+
+.card-description {
+    color: #777;
+    font-size: 14px;
+}
+
+.arrow {
+    float: right;
+    font-size: 22px;
+    color: #999;
+}
+
+/* ---------- 상세 페이지 ---------- */
+
+.back {
+    border: none;
+    background: none;
+    padding: 5px 0;
+    margin-bottom: 20px;
+    color: #555;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+.page-title {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.page-description {
+    color: #666;
+    margin-bottom: 25px;
+    line-height: 1.6;
+}
+
+/* ---------- 증상 카드 ---------- */
+
+.symptom {
+    background: white;
+    border-radius: 16px;
+    margin-bottom: 13px;
+    overflow: hidden;
+    box-shadow: 0 2px 9px rgba(0,0,0,0.06);
+}
+
+.symptom-button {
+    width: 100%;
+    border: none;
+    background: white;
+    text-align: left;
+    padding: 20px;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.symptom-button span {
+    float: right;
+    color: #888;
+}
+
+.symptom-content {
+    display: none;
+    padding: 0 20px 22px;
+}
+
+.symptom-content.active {
+    display: block;
+}
+
+/* ---------- 설명 ---------- */
+
+.info-box {
+    padding: 15px;
+    margin-top: 12px;
+    border-radius: 12px;
+    line-height: 1.7;
+    font-size: 14px;
+}
+
+.cause {
+    background: #fff5e8;
+}
+
+.process {
+    background: #eef6ff;
+}
+
+.result {
+    background: #f3f3f3;
+}
+
+.tip {
+    background: #eef9ef;
+}
+
+.info-title {
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+.arrow-flow {
+    text-align: center;
+    font-weight: bold;
+    margin: 12px 0;
+    color: #666;
+}
+
+.notice {
+    margin-top: 25px;
+    background: #eef6ff;
+    border-radius: 16px;
+    padding: 20px;
+    line-height: 1.7;
+}
+
+.notice h2 {
+    margin-top: 0;
+    font-size: 18px;
+}
+
+footer {
+    text-align: center;
+    color: #999;
+    font-size: 13px;
+    margin-top: 40px;
+}
+
+</style>
+</head>
+
+
+<body>
+
+<div class="container">
+
+
+<!-- ================================================= -->
+<!-- 메인 -->
+<!-- ================================================= -->
+
+<div id="home" class="page active">
+
+<header>
+
+<div class="logo">🏥</div>
+
+<h1>보건실에서 알려드립니다</h1>
+
+<div class="subtitle">
+학생들의 건강을 위한<br>
+시기별 맞춤 건강정보
+</div>
+
+</header>
+
+
+<div class="menu">
+
+<div class="card" onclick="showPage('spring')">
+
+<div class="card-title">
+🌸 봄철 건강관리
+<span class="arrow">›</span>
+</div>
+
+<div class="card-description">
+알레르기와 환절기 질환의 원인과 예방법
+</div>
+
+</div>
+
+
+<div class="card" onclick="showPage('exam')">
+
+<div class="card-title">
+📚 시험기간 건강관리
+<span class="arrow">›</span>
+</div>
+
+<div class="card-description">
+두통, 속쓰림, 소화불량 등의 원인과 관리법
+</div>
+
+</div>
+
+
+<div class="card" onclick="showPage('sports')">
+
+<div class="card-title">
+🏃 체육대회 건강관리
+<span class="arrow">›</span>
+</div>
+
+<div class="card-description">
+운동 중 발생하는 부상과 예방 및 응급처치
+</div>
+
+</div>
+
+
+<div class="card" onclick="showPage('daily')">
+
+<div class="card-title">
+💊 평상시 건강관리
+<span class="arrow">›</span>
+</div>
+
+<div class="card-description">
+일상생활에서 자주 나타나는 증상과 관리법
+</div>
+
+</div>
+
+</div>
+
+
+<footer>
+학교 보건 프로젝트 「보건실에서 알려드립니다」
+</footer>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- 봄철 -->
+<!-- ================================================= -->
+
+<div id="spring" class="page">
+
+<button class="back" onclick="showPage('home')">
+← 처음으로
+</button>
+
+<h1 class="page-title">🌸 봄철 건강관리</h1>
+
+<div class="page-description">
+봄철 보건실 이용 기록에서 나타난 주요 증상을 중심으로
+원인과 예방 방법을 알아봅니다.
+</div>
+
+
+<!-- 알레르기 비염 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+🤧 알레르기 비염
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+꽃가루, 집먼지진드기 등의 알레르겐이
+코 점막에 들어오면서 발생할 수 있습니다.
+
+</div>
+
+<div class="arrow-flow">
+알레르겐 침입 → 면역반응
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+알레르기가 있는 사람의 면역계는
+꽃가루와 같은 물질을 유해한 물질로 인식할 수 있습니다.
+이때 비만세포 등이 활성화되고
+히스타민 등의 염증 매개물질이 분비됩니다.
+
+이로 인해 코 점막의 혈관이 확장되고
+점막이 붓거나 점액 분비가 증가합니다.
+
+</div>
+
+<div class="arrow-flow">
+코 점막의 염증·부종 → 증상 발생
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+재채기 · 콧물 · 코막힘 · 코 가려움
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+외출 후 손과 얼굴을 씻고,
+꽃가루나 미세먼지가 많은 날에는
+마스크를 착용하는 것이 도움이 됩니다.
+
+</div>
+
+</div>
+</div>
+
+
+<!-- 결막염 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+👁️ 알레르기 결막염
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+꽃가루나 먼지 등의 알레르겐이
+눈의 결막에 접촉하면서 발생할 수 있습니다.
+
+</div>
+
+<div class="arrow-flow">
+알레르겐 접촉 → 면역반응
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+알레르겐이 결막에 접촉하면
+면역반응이 일어나고 히스타민 등의 물질이 분비됩니다.
+
+이로 인해 결막에 염증이 발생하고
+혈관이 확장됩니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+눈 가려움 · 충혈 · 눈물 · 이물감
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+눈을 비비지 말고,
+외출 후 얼굴과 손을 깨끗하게 씻어주세요.
+
+</div>
+
+</div>
+</div>
+
+
+<!-- 두드러기 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+🔴 두드러기
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+음식, 약물, 감염, 온도 변화 등
+다양한 원인에 의해 발생할 수 있습니다.
+
+</div>
+
+<div class="arrow-flow">
+자극 → 비만세포 활성화
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+비만세포가 활성화되면서 히스타민 등의
+염증 매개물질이 분비됩니다.
+
+혈관이 확장되고 혈관의 투과성이 증가하면서
+주변 조직에 체액이 이동합니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+붉은 발진 · 피부가 부풀어 오름 · 가려움
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+증상을 유발하는 원인을 확인하고
+피부를 과도하게 긁거나 자극하지 않는 것이 좋습니다.
+
+</div>
+
+</div>
+</div>
+
+
+<!-- 감기 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+🤒 환절기 감기
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+감기는 여러 종류의 호흡기 바이러스에 의해 발생합니다.
+
+</div>
+
+<div class="arrow-flow">
+바이러스 감염 → 면역반응
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+바이러스가 호흡기 점막의 세포에 감염되면
+우리 몸의 면역계가 바이러스를 제거하기 위해
+염증반응을 일으킵니다.
+
+이 과정에서 호흡기 점막이 붓고
+분비물이 증가할 수 있습니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+콧물 · 코막힘 · 기침 · 인후통 · 피로감
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+손을 자주 씻고,
+충분한 수면과 휴식을 취하며
+기침이나 재채기를 할 때는 입과 코를 가려주세요.
+
+</div>
+
+</div>
+</div>
+
+
+<div class="notice">
+
+<h2>📢 보건실에서 알려드립니다</h2>
+
+봄철에는 알레르기 증상이 증가할 수 있습니다.
+외출 후 손과 얼굴을 씻고,
+증상이 지속되거나 심한 경우 보건실을 방문하세요.
+
+</div>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- 시험기간 -->
+<!-- ================================================= -->
+
+<div id="exam" class="page">
+
+<button class="back" onclick="showPage('home')">
+← 처음으로
+</button>
+
+<h1 class="page-title">📚 시험기간 건강관리</h1>
+
+<div class="page-description">
+시험기간 보건실 이용 기록에서 나타난
+두통, 속쓰림, 소화불량 등의 원인을 알아봅니다.
+</div>
+
+
+<!-- 두통 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+🧠 두통·편두통
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+스트레스, 수면 부족, 식사 거르기,
+수면 시간의 변화 등이 두통이나 편두통의
+유발 요인이 될 수 있습니다.
+
+</div>
+
+<div class="arrow-flow">
+스트레스·수면 변화 → 통증 조절 체계 변화
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+스트레스와 수면 부족 등은
+뇌의 통증 조절 및 자율신경계에 영향을 줄 수 있습니다.
+
+편두통이 있는 사람의 경우
+이러한 변화가 편두통을 유발하거나 악화시킬 수 있습니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+두통 · 박동성 통증 · 빛이나 소리에 대한 민감성 · 메스꺼움
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+규칙적인 수면과 식사를 유지하고
+공부 중간중간 휴식을 취해주세요.
+
+</div>
+
+</div>
+</div>
+
+
+<!-- 속쓰림 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+🔥 속쓰림
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+불규칙한 식사, 스트레스,
+카페인 섭취 등은 일부 사람에서
+속쓰림 증상을 악화시킬 수 있습니다.
+
+</div>
+
+<div class="arrow-flow">
+생활습관 변화 → 위·식도 자극
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+위산이 식도로 역류하면
+식도 점막이 자극되어
+화끈거림이나 불편감이 나타날 수 있습니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+명치 또는 가슴 부위의 쓰림 · 화끈거림
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+식사를 거르지 않고,
+카페인을 과도하게 섭취하지 않으며
+식후 바로 눕지 않는 것이 좋습니다.
+
+</div>
+
+</div>
+</div>
+
+
+<!-- 소화불량 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+🍚 소화불량
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+스트레스, 불규칙한 식사,
+급하게 먹는 습관 등이 영향을 줄 수 있습니다.
+
+</div>
+
+<div class="arrow-flow">
+스트레스·식습관 변화 → 위장 운동 변화
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+스트레스는 자율신경계를 통해
+위장 운동과 소화 과정에 영향을 줄 수 있습니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+더부룩함 · 복부 불편감 · 메스꺼움 · 조기 포만감
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+규칙적으로 식사하고
+천천히 식사하는 습관을 유지해주세요.
+
+</div>
+
+</div>
+</div>
+
+
+<!-- 어지럼증 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+🌀 어지럼증
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+수면 부족, 식사 부족,
+수분 섭취 부족 등이 원인이 될 수 있습니다.
+
+</div>
+
+<div class="arrow-flow">
+수면·식사·수분 부족 → 신체 항상성 변화
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+수분이나 음식 섭취가 부족하면
+혈압이나 혈당 등의 변화가 발생할 수 있으며
+이러한 변화가 어지럼증으로 이어질 수 있습니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+어지러운 느낌 · 피로감 · 집중력 저하
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+물을 충분히 마시고
+식사를 거르지 않으며
+충분한 수면을 취해주세요.
+
+</div>
+
+</div>
+</div>
+
+
+<div class="notice">
+
+<h2>📢 보건실에서 알려드립니다</h2>
+
+시험기간에도 수면과 식사를 지나치게 줄이지 마세요.
+건강한 생활습관은 학업을 지속하는 데에도 중요합니다.
+
+</div>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- 체육대회 -->
+<!-- ================================================= -->
+
+<div id="sports" class="page">
+
+<button class="back" onclick="showPage('home')">
+← 처음으로
+</button>
+
+<h1 class="page-title">🏃 체육대회 건강관리</h1>
+
+<div class="page-description">
+체육대회 전후 보건실 이용에서 많이 나타나는
+운동 손상의 원리와 예방법을 알아봅니다.
+</div>
+
+
+<!-- 찰과상 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+🩹 찰과상
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+넘어지거나 미끄러지면서
+피부가 바닥과 마찰할 때 발생합니다.
+
+</div>
+
+<div class="arrow-flow">
+마찰·충격 → 피부 표면 손상
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+피부의 표면층이 손상되면서
+통증이 발생하고 작은 혈관에서 출혈이 발생할 수 있습니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+피부 벗겨짐 · 통증 · 출혈
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+운동 전 준비운동을 충분히 하고
+주변 환경을 확인하여 넘어질 위험을 줄이세요.
+
+</div>
+
+</div>
+</div>
+
+
+<!-- 근육통 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+💪 근육통
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+평소보다 갑자기 운동량이 증가하거나
+익숙하지 않은 동작을 반복할 때 발생할 수 있습니다.
+
+</div>
+
+<div class="arrow-flow">
+갑작스러운 운동량 증가 → 근육의 미세한 손상
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+평소보다 강한 운동 후 근육에 미세한 손상이 발생하고
+이에 따른 염증반응이 나타날 수 있습니다.
+
+특히 운동 후 1~3일 사이에 나타나는
+지연성 근육통(DOMS)이 대표적입니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+근육 뻐근함 · 움직일 때 통증 · 근육 압통
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+운동량을 갑자기 늘리지 말고
+운동 전후 가벼운 스트레칭과 충분한 휴식을 취하세요.
+
+</div>
+
+</div>
+</div>
+
+
+<!-- 염좌 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+🦶 관절·인대 염좌
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+달리기나 방향 전환 중 발목이 꺾이는 등
+관절이 정상적인 움직임 범위를 넘어 움직일 때 발생합니다.
+
+</div>
+
+<div class="arrow-flow">
+과도한 관절 움직임 → 인대 손상
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+관절을 안정적으로 잡아주는 인대가
+과도하게 늘어나거나 손상될 수 있습니다.
+
+손상 부위에서는 염증반응이 발생하면서
+통증과 부종이 나타납니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+통증 · 부종 · 멍 · 움직임 제한
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+운동 전 충분한 준비운동을 하고
+통증이 발생했다면 무리해서 운동하지 마세요.
+
+</div>
+
+</div>
+</div>
+
+
+<!-- 타박상 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+🟣 타박상
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+운동 중 충돌하거나 넘어지면서
+신체에 직접적인 충격이 가해질 때 발생합니다.
+
+</div>
+
+<div class="arrow-flow">
+충격 → 피부 아래 혈관 손상
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+충격으로 피부 아래의 작은 혈관이 손상되면
+혈액이 주변 조직으로 퍼질 수 있습니다.
+
+시간이 지나면서 멍이 나타날 수 있습니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+통증 · 부종 · 멍
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+운동 중 주변 사람과의 충돌에 주의하고
+부상 직후에는 무리한 활동을 피하세요.
+
+</div>
+
+</div>
+</div>
+
+
+<div class="notice">
+
+<h2>📢 보건실에서 알려드립니다</h2>
+
+체육대회 전에는 충분한 준비운동을 하고
+운동 중 통증이나 부상이 발생하면
+무리하지 말고 보건실을 방문하세요.
+
+</div>
+
+</div>
+
+
+
+<!-- ================================================= -->
+<!-- 평상시 -->
+<!-- ================================================= -->
+
+<div id="daily" class="page">
+
+<button class="back" onclick="showPage('home')">
+← 처음으로
+</button>
+
+<h1 class="page-title">💊 평상시 건강관리</h1>
+
+<div class="page-description">
+평소 보건실 이용에서 나타나는 주요 증상과
+생활습관과의 관계를 알아봅니다.
+</div>
+
+
+<!-- 두통 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+🧠 두통·편두통
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+수면 부족, 스트레스,
+장시간 같은 자세를 유지하는 생활습관 등이
+두통을 유발하거나 악화시킬 수 있습니다.
+
+</div>
+
+<div class="arrow-flow">
+생활습관·스트레스 → 근육 긴장 및 통증 조절 변화
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+장시간 같은 자세를 유지하면
+목과 어깨 주변 근육의 긴장이 증가할 수 있습니다.
+
+이러한 근육 긴장과 스트레스 등이
+긴장형 두통에 영향을 줄 수 있습니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+머리의 압박감 · 욱신거리는 통증 · 집중력 저하
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+장시간 앉아 있지 말고
+틈틈이 목과 어깨를 움직여주세요.
+충분한 수면도 중요합니다.
+
+</div>
+
+</div>
+</div>
+
+
+<!-- 근육통 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+💪 근육통
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+장시간 같은 자세를 유지하거나
+특정 근육을 반복적으로 사용할 때 발생할 수 있습니다.
+
+</div>
+
+<div class="arrow-flow">
+지속적인 근육 긴장 → 근육 피로 → 통증
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+오랫동안 같은 자세를 유지하면
+특정 근육이 지속적으로 수축하거나 긴장하게 됩니다.
+
+이 과정에서 근육의 피로가 증가하고
+통증이 나타날 수 있습니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+목 · 어깨 · 허리의 뻐근함과 통증
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+한 자세로 오래 있지 말고
+중간중간 가볍게 스트레칭해주세요.
+
+</div>
+
+</div>
+</div>
+
+
+<!-- 감기 -->
+
+<div class="symptom">
+
+<button class="symptom-button"
+onclick="toggleSymptom(this)">
+🤒 감기 증상
+<span>＋</span>
+</button>
+
+<div class="symptom-content">
+
+<div class="info-box cause">
+
+<div class="info-title">① 원인</div>
+
+감기는 다양한 호흡기 바이러스에 의해 발생합니다.
+
+</div>
+
+<div class="arrow-flow">
+바이러스 감염 → 면역반응 → 염증
+</div>
+
+<div class="info-box process">
+
+<div class="info-title">② 몸에서는 무슨 일이 일어날까요?</div>
+
+바이러스가 호흡기 점막에 감염되면
+우리 몸의 면역계가 바이러스를 제거하기 위해
+염증반응을 일으킵니다.
+
+</div>
+
+<div class="info-box result">
+
+<div class="info-title">③ 나타나는 증상</div>
+
+콧물 · 코막힘 · 기침 · 인후통 · 피로감
+
+</div>
+
+<div class="info-box tip">
+
+<div class="info-title">💡 예방 TIP</div>
+
+손 씻기를 생활화하고
+충분한 수면과 휴식을 취해주세요.
+
+</div>
+
+</div>
+</div>
+
+
+<div class="notice">
+
+<h2>📢 보건실에서 알려드립니다</h2>
+
+건강한 생활습관은 일상적인 건강 문제를
+예방하는 데 도움이 됩니다.
+
+충분한 수면과 규칙적인 식사,
+적절한 휴식을 유지해주세요.
+
+</div>
+
+</div>
+
+
+</div>
+
+
+<script>
+
+/* 페이지 이동 */
+
+function showPage(pageId) {
+
+    const pages = document.querySelectorAll(".page");
+
+    pages.forEach(function(page) {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(pageId).classList.add("active");
+
+    window.scrollTo({
+        top: 0,
+        behavior: "smooth"
+    });
+}
+
+
+/* 증상 상세 내용 열기 */
+
+function toggleSymptom(button) {
+
+    const content = button.nextElementSibling;
+
+    const isOpen = content.classList.contains("active");
+
+    content.classList.toggle("active");
+
+    const symbol = button.querySelector("span");
+
+    if (isOpen) {
+        symbol.textContent = "＋";
+    } else {
+        symbol.textContent = "−";
+    }
+
+}
+
+</script>
+
+</body>
+</html>
